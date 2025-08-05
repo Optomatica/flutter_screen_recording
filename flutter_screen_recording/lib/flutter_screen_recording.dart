@@ -32,8 +32,7 @@ class FlutterScreenRecording {
     return false;
   }
 
-  static Future<bool> startRecordScreenAndAudio(String name,
-      {String? titleNotification, String? messageNotification}) async {
+  static Future<bool> startRecordScreenAndAudio(String name, {String? titleNotification, String? messageNotification}) async {
     try {
       if (titleNotification == null) {
         titleNotification = "";
@@ -89,7 +88,8 @@ class FlutterScreenRecording {
             showNotification: true,
             playSound: false,
           ),
-          foregroundTaskOptions: const ForegroundTaskOptions(
+          foregroundTaskOptions: ForegroundTaskOptions(
+            eventAction: ForegroundTaskEventAction.nothing(),
             // interval: 5000,
             autoRunOnBoot: true,
             allowWifiLock: true,
